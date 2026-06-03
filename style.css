@@ -1,0 +1,161 @@
+/* 브라우저 기본 여백 초기화 및 공통 폰트 적용 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 앱을 화면 정중앙에 배치 (Flexbox 활용) */
+body {
+    background-color: #f4f5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 메인 카드 레이아웃 크기 및 그림자 설정 */
+.app-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    overflow: hidden;
+}
+
+/* 상단 날짜 및 좌우 이동 버튼 가로 정렬 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #672be0;
+    cursor: pointer;
+    padding: 0 10px;
+}
+
+/* 텍스트 입력창과 추가 버튼 나란히 배치 */
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+}
+
+#todo-input:focus {
+    border-color: #672be0;
+}
+
+#add-btn {
+    background-color: #672be0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#add-btn:hover {
+    background-color: #5520b8;
+}
+
+/* 상태별 필터 탭 가로 정렬 및 기본 스타일 */
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 8px;
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+/* 현재 선택된(활성화된) 필터 탭 강조 스타일 */
+.tab.active {
+    background-color: #672be0;
+    color: white;
+}
+
+#todo-list {
+    list-style: none;
+}
+
+/* 개별 할 일 항목 정렬 및 카드 스타일 */
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.todo-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.todo-text {
+    font-size: 1rem;
+    color: #333;
+    word-break: break-all;
+}
+
+/* 완료된 할 일 상태 시각적 피드백 (회색 처리 및 취소선) */
+.todo-item.done .todo-text {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+/* 수정 및 삭제 버튼 색상 구분 */
+.btn-group button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 8px;
+}
+
+.edit-btn {
+    color: #4a90e2;
+}
+
+.delete-btn {
+    color: #e24a4a;
+}
