@@ -1,0 +1,1 @@
+export default function Loading() { return <p className="text-center mt-10 text-gray-500">로딩 중...</p>; }
